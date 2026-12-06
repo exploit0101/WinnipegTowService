@@ -13,7 +13,7 @@ import { WhatsAppLink } from '@/components/whatsapp-link';
 import { CustomerReviews, ReviewRating } from '@/components/customer-reviews';
 
 export const metadata = pageMetadata(
-  'Winnipeg Towing & Roadside Assistance',
+  'Winnipeg Car Towing Service',
   `Towing, battery boosts, tire changes, lockouts and vehicle recovery in Winnipeg. Call ${site.displayPhone} for service and a quote.`,
   '/',
 );
@@ -25,7 +25,7 @@ export default function Home() {
         <div className="hero-brand-watermark" aria-hidden="true"><HeroBrandArt /></div>
         <div className="container hero-copy">
           <div className="hero-status-row"><AvailabilityBadge /><ReviewRating compact /></div>
-          <h1>Winnipeg towing.<br /><em>Ready to help.</em></h1>
+          <h1>Winnipeg Car<br />{' '}<em>Towing Service</em></h1>
           <p className="hero-summary">24/7 towing and roadside assistance. One call.</p>
           <div className="hero-actions"><PrimaryAction label={`Call ${site.displayPhone}`} /><WhatsAppLink compact /></div>
           <ul className="hero-highlights">

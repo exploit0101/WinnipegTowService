@@ -43,7 +43,7 @@ try {
   const response = await page.goto(origin, { waitUntil: 'networkidle' });
   assert.equal(response?.status(), 200);
   await expect(page.locator('.service-grid .service-card')).toHaveCount(10);
-  await expect(page.locator('.hero h1')).toContainText('Winnipeg towing.');
+  await expect(page.locator('.hero h1')).toHaveText(site.brandName);
   await expect(page.locator('main > section')).toHaveCount(5);
   await expect(page.locator('.availability-badge')).toHaveText('Available 24/7');
   await expect(page.locator('.hero-highlights')).toContainText('25-minute arrival estimate');

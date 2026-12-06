@@ -31,7 +31,7 @@ try {
   tsconfig.exclude = ['node_modules'];
   writeFileSync(join(staging, 'tsconfig.json'), `${JSON.stringify(tsconfig, null, 2)}\n`);
 
-  for (const name of ['winnipeg-luxury-flatbed-day', 'winnipeg-luxury-flatbed-dusk', 'winnipeg-luxury-transport', 'winnipeg-luxury-winter', 'winnipeg-luxury-loading', 'winnipeg-luxury-roadside']) {
+  for (const name of ['winnipeg-luxury-flatbed-day', 'winnipeg-luxury-flatbed-dusk', 'winnipeg-luxury-sedan-transport', 'winnipeg-luxury-blue-winter', 'winnipeg-luxury-red-loading', 'winnipeg-luxury-bronze-roadside']) {
     const source = join(staging, 'public', 'images', `${name}.webp`);
     const { width: native } = await sharp(source).metadata();
     if (!native) throw new Error(`Image width missing: ${name}`);
