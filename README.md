@@ -48,6 +48,7 @@ The browser suite checks routes, all service pages, mobile/desktop layouts, phon
 - Photos: src/lib/photos.ts and public/images/
 - Reviews: src/lib/reviews.ts (Google snapshot checked December 6, 2026)
 - Original vector logo: public/images/winnipeg-brand-mark.svg and winnipeg-logo.svg
+- Illustrated homepage emblem: public/images/winnipeg-premium-emblem-*w.webp; prompt and provenance in docs/BRAND_ART.md
 - Source references: docs/SOURCES.md
 - Deployment: GITHUB_DEPLOYMENT.md
 

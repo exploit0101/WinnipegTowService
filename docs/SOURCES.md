@@ -61,3 +61,5 @@ The owner explicitly confirmed 24/7 service and a 25-minute arrival estimate in 
 ## Original brand identity — December 6, 2026
 
 The profile's separate logo-image URL returned 404. The owner subsequently requested a new original logo. The teal/orange shield and flatbed-truck mark was drawn as native SVG for this website. It is not represented as Google's profile logo. Public assets: winnipeg-brand-mark.svg and winnipeg-logo.svg; the application favicon uses the same mark. The full wordmark has a transparent background and scales without loss of detail.
+
+The owner then requested a more premium faded background emblem using EasyTowing's illustrated logo as a visual reference. An original teal/copper/silver truck-and-road emblem was generated with the built-in imagegen tool, preserving transparency and published in responsive WebP sizes. It is decorative brand artwork, not an actual fleet photograph, and is kept outside the real business photo gallery. The prompt and asset details are recorded in BRAND_ART.md.

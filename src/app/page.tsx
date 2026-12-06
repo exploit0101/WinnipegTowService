@@ -1,5 +1,5 @@
 import { Clock3, MapPin, Timer, Truck } from 'lucide-react';
-import { BrandMark } from '@/components/brand-logo';
+import { HeroBrandArt } from '@/components/brand-logo';
 import { PrimaryAction } from '@/components/ui';
 import { ServiceGrid } from '@/components/service-grid';
 import { FleetGallery } from '@/components/fleet-gallery';
@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-brand-watermark" aria-hidden="true"><BrandMark /></div>
+        <div className="hero-brand-watermark" aria-hidden="true"><HeroBrandArt /></div>
         <div className="container hero-copy">
           <div className="hero-status-row"><AvailabilityBadge /><ReviewRating compact /></div>
           <h1>Winnipeg towing.<br /><em>Ready to help.</em></h1>
