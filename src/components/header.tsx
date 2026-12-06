@@ -31,7 +31,7 @@ export function Header() {
     <header className="site-header"><div className="container header-inner">
       <Link href="/" className="brand" aria-label={`${site.brandName} home`} onClick={() => setOpen(false)}><BrandLogo/></Link>
       <nav className={`navigation ${open ? 'is-open' : ''}`} id="main-navigation" aria-label="Main navigation">
-        {[['Services','/#services'],['Gallery','/#gallery'],['Contact','/#contact']].map(([label,href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
+        {[['Services','/#services'],['Gallery','/#gallery'],['Reviews','/#reviews'],['Contact','/#contact']].map(([label,href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
       </nav>
       <div className="header-tools"><ThemeToggle/><a className="header-phone" href={site.phoneHref}><Phone size={17} aria-hidden="true"/><span>{site.displayPhone}</span><span className="mobile-call-label">Call now</span></a><button ref={toggle} className="menu-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button></div>
     </div></header>

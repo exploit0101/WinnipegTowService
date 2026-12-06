@@ -22,7 +22,7 @@ async function checkLayout(page: Page, name: string) {
   const targets = await page.locator('a[href^="tel:"]').evaluateAll(elements => elements.map(element => element.getAttribute('href')));
   assert.ok(targets.length > 1 && targets.every(href => href === site.phoneHref), `${name}: consistent business phone`);
   const text = await page.locator('body').innerText();
-  assert.ok(!/easy\s*towing|431-451-5110|4\.9\/5|25.minute arrival|call 24\/7/i.test(text), `${name}: no inherited business claims`);
+  assert.ok(!/easy\s*towing|431-451-5110|4\.9\/5/i.test(text), `${name}: no inherited business claims`);
   const header = await page.locator('.site-header').boundingBox();
   const brand = await page.locator('.site-header .brand').boundingBox();
   const tools = await page.locator('.header-tools').boundingBox();
@@ -44,7 +44,28 @@ try {
   assert.equal(response?.status(), 200);
   await expect(page.locator('.service-grid .service-card')).toHaveCount(10);
   await expect(page.locator('.hero h1')).toContainText('Winnipeg towing.');
-  await expect(page.locator('main > section')).toHaveCount(4);
+  await expect(page.locator('main > section')).toHaveCount(5);
+  await expect(page.locator('.availability-badge')).toHaveText('Available 24/7');
+  await expect(page.locator('.hero-highlights')).toContainText('25-minute arrival estimate');
+  await expect(page.locator('.hero-highlights')).toContainText('Confirm timing on your call');
+  await expect(page.locator('.hero-rating')).toHaveAccessibleName('4.8 out of 5 from 49 Google reviews');
+  await expect(page.locator('.review-card')).toHaveCount(3);
+  const reviewNames = await page.locator('.review-card figcaption strong').allTextContents();
+  assert.deepEqual(reviewNames, ['Keira B', 'Joseph Mestrovic', 'L VC']);
+  for (const review of await page.locator('.review-card').all()) {
+    await expect(review.getByRole('img', { name: '5 out of 5 stars' })).toBeVisible();
+    assert.ok((await review.getByRole('link').getAttribute('href'))?.startsWith('https://www.google.com/maps/reviews/'), 'Each excerpt links to its Google review');
+  }
+  for (const link of await page.locator('a[href^="https://wa.me/"]').all()) {
+    const target = new URL((await link.getAttribute('href'))!);
+    assert.equal(target.pathname, '/12049794444');
+    assert.ok(target.searchParams.get('text')?.includes('Winnipeg'));
+    await expect(link).toHaveAttribute('target', '_blank');
+  }
+  await expect(page.locator('.hero-whatsapp')).toHaveCount(1);
+  await expect.poll(() => page.locator('.site-header .brand-mark img').evaluate(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0)).toBe(true);
+  assert.equal(await page.locator('.availability-dot').evaluate(element => getComputedStyle(element).animationName), 'none', 'Online indicator respects reduced motion');
+  passed('Confirmed availability and arrival estimate, correct logo, three attributed Google reviews and WhatsApp draft destinations');
   await expect(page.locator('main form')).toHaveCount(0);
   assert.ok(!/call notes|prepare my call|photo from|photography from|pre-launch|this version/i.test(await page.locator('main').innerText()), 'Public content contains no draft or source notes');
   const links = await page.locator('a[href^="/"]').evaluateAll(elements => [...new Set(elements.map(element => element.getAttribute('href')!).filter(href => !href.includes('#')))]);
@@ -103,7 +124,7 @@ try {
   await page.reload({ waitUntil: 'networkidle' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
-  passed('Theme preference survives reload; homepage contains only services, gallery and direct phone contact');
+  passed('Theme preference survives reload');
   for (const service of services) {
     const route = `/services/${service.id}`;
     await page.goto(origin + route, { waitUntil: 'networkidle' });

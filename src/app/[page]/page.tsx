@@ -59,6 +59,7 @@ export default async function InformationPage({ params }: Props) {
         <h2>Telephone enquiries</h2><p>Telephone links open your calling app. This website does not record calls. Share only the details needed for your enquiry; ask the call handler how that information will be used.</p>
         <h2>Website information</h2><p>Your appearance preference is saved in your browser. The site does not use analytics or advertising cookies, request device location or collect online service requests. The hosting provider may process connection information to deliver and protect the website.</p>
         <p>Google Maps opens as an external service with its own privacy practices.</p>
+        <h2>WhatsApp</h2><p>The WhatsApp link opens a chat with our business number and an editable message. You choose whether to send it. WhatsApp’s privacy practices apply; no chat widget loads on this website.</p>
         <h2>Privacy questions</h2><p>Call <Phone /> about access, correction or deletion of information shared with the business.</p>
       </div>}
       {slug === 'terms' && <div className="document-content">

@@ -11,11 +11,11 @@ Retrieved December 6, 2026.
 - About: https://winnipegcartowingservice.weebly.com/about.html
 - Contact: https://winnipegcartowingservice.weebly.com/contact.html
 - Published phone: 204-979-4444, E.164 +12049794444.
-- Primary website hours: 6:30 AM–9:30 PM every day, interpreted in America/Winnipeg.
+- Older primary website hours: 6:30 AM–9:30 PM every day, superseded by the owner's explicit 24/7 confirmation below.
 - Primary website location: 111 Wayfield Drive, Winnipeg, Manitoba.
 - Service list: emergency towing, vehicle recovery, flatbed towing, jumpstarts/battery boosts, lockout assistance, fuel delivery, tire changes, battery service, local hauling, long-distance hauling.
 
-Original copy has been written for this implementation. No business rating, customer count, fixed response-time estimate, insurance affiliation, fleet ownership certification or legal operating model is inferred.
+Original copy has been written for this implementation. The Google rating and review count were verified from the exact business profile below. The arrival estimate was explicitly confirmed by the owner. No insurance affiliation, fleet ownership certification or legal operating model is inferred.
 
 ## Photos
 
@@ -37,8 +37,27 @@ The snow photo is only 267×485 pixels, so it should not be represented as a hig
 - https://find-open.ca/winnipeg/winnipeg-car-towing-service-1668180
 - https://canada247.info/explore/manitoba/winnipeg/dufferin_industrial/winnipeg-car-towing-service-204-979-4444.html
 
-These match the phone but show 656 Dufferin Ave and/or 7 AM–9 PM. The business's website takes precedence in this local draft. Confirm current details before deployment. The unrelated winnipegtowingservice.ca business has a different phone and is not the source for this project.
+These match the phone but show 656 Dufferin Ave and/or 7 AM–9 PM. The business's website supplies the location and the owner's confirmation supplies current hours. The unrelated winnipegtowingservice.ca business has a different phone and is not the source for this project.
 
 ## Baseline reuse
 
 Next.js/React/TypeScript stack, service SVG drawings, gallery dialog logic, phone utilities and theme behaviour derive from the user-authorized EasyTowing baseline. The branding, homepage, service catalogue and copy, information pages, contact behaviour and styling have been adapted for the new business. No source Git metadata, credentials, environment files or deployment configuration were copied.
+
+
+## Owner-confirmed operating update — December 6, 2026
+
+The owner explicitly confirmed 24/7 service and a 25-minute arrival estimate in chat. These replace the older website hours. The estimate is labelled as an estimate with timing confirmed on the call. The owner also requested the WhatsApp contact icon; it opens an editable draft to the published business number and sends nothing automatically.
+
+## Verified Google profile and reviews — December 6, 2026
+
+- User-supplied profile: https://www.google.com/maps/place/Winnipeg+car+towing+service/data=!4m2!3m1!1s0x52ea771c43b50389:0xf73eba19d2ead744
+- Stable profile link: https://www.google.com/maps?cid=17815881795999815492
+- Google place ID: ChIJiQO1Qxx36lIRRNfq0hm6Pvc
+- Exact profile name and phone match this business. Its main photograph matches the black flatbed truck photograph already sourced from the business website.
+- Rating snapshot: **4.8 out of 5 from 49 reviews**. This is a checked snapshot, not a live feed.
+- Three five-star reviews selected: Keira B (September 2022), Joseph Mestrovic (February 2022), L VC (February 2023). Each card uses a short verbatim excerpt of fewer than 25 words, reviewer attribution, original publication month and a direct link to the original Google review. The complete public source URLs are retained in src/lib/reviews.ts.
+- Reviews and ratings were read from the public place-data preload referenced by the user-supplied Google Maps profile HTML. No reviews from the EasyTowing baseline or third-party directories are represented as this business's Google reviews.
+
+## Original brand identity — December 6, 2026
+
+The profile's separate logo-image URL returned 404. The owner subsequently requested a new original logo. The teal/orange shield and flatbed-truck mark was drawn as native SVG for this website. It is not represented as Google's profile logo. Public assets: winnipeg-brand-mark.svg and winnipeg-logo.svg; the application favicon uses the same mark. The full wordmark has a transparent background and scales without loss of detail.

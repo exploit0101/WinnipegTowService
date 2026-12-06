@@ -42,6 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           '@context': 'https://schema.org', '@type': 'Organization',
           '@id': `${siteUrl('/')}#organization`, name: site.brandName,
           url: siteUrl('/'), telephone: site.supportPhone, areaServed: 'Winnipeg, Manitoba',
+          logo: siteUrl('/images/winnipeg-logo.svg'), sameAs: [site.listingUrl],
         }} />}
       </body>
     </html>

@@ -1,6 +1,6 @@
 # Winnipeg Car Towing Service
 
-A compact towing website adapted from the user’s EasyTowing baseline. The homepage contains a short hero, services, gallery and direct phone contact. It retains the moving service strip, light/dark themes, mobile navigation and accessible gallery. The original EasyTowing project is unchanged.
+A compact towing website adapted from the user’s EasyTowing baseline. The homepage contains a short hero, services, gallery, verified Google review excerpts and phone/WhatsApp contact. It retains the moving service strip, light/dark themes, mobile navigation and accessible gallery. The original EasyTowing project is unchanged.
 
 ## Run locally
 
@@ -46,7 +46,9 @@ The browser suite checks routes, all service pages, mobile/desktop layouts, phon
 - Business details: src/lib/site-config.ts
 - Services: src/lib/content.ts
 - Photos: src/lib/photos.ts and public/images/
+- Reviews: src/lib/reviews.ts (Google snapshot checked December 6, 2026)
+- Original vector logo: public/images/winnipeg-brand-mark.svg and winnipeg-logo.svg
 - Source references: docs/SOURCES.md
 - Deployment: GITHUB_DEPLOYMENT.md
 
-The contact method is 204-979-4444. There is no enquiry form or call-notes tool. The legacy /request-help route redirects to /contact. No EasyTowing contact destinations, reviews, claims, tracking or credentials are reused.
+Contact is by phone or an editable WhatsApp draft to 204-979-4444. There is no enquiry form or call-notes tool. The legacy /request-help route redirects to /contact. The owner confirmed 24/7 service and a 25-minute arrival estimate; customers are prompted to confirm timing on their call. No EasyTowing contact destinations, reviews, claims, tracking or credentials are reused.
