@@ -34,7 +34,6 @@ export default async function ServicePage({ params }: Props) {
       </div><figure className="service-hero-art">
         <Image src={publicAssetPath(photo.src)} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 760px) 90vw, 40vw" loading="eager" />
         <span className="service-art-badge"><ServiceIcon icon={service.icon} size={38} /></span>
-        <figcaption className="image-disclosure">AI-generated illustration</figcaption>
       </figure></div>
     </div></section>
     <div className="container service-body">

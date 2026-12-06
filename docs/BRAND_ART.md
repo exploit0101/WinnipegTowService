@@ -1,6 +1,6 @@
 # Homepage brand artwork
 
-Created December 6, 2026 with the built-in imagegen tool. The EasyTowing emblem was supplied as a style/composition reference; it was not copied into the published website. This original teal, copper and silver illustration is decorative branding, separate from the service gallery (subsequently replaced with clearly identified generated illustrations at the owner's request).
+Created December 6, 2026 with the built-in imagegen tool. The EasyTowing emblem was supplied as a style/composition reference; it was not copied into the published website. This original teal, copper and silver illustration is decorative branding, separate from the service gallery. Gallery asset provenance is recorded in GENERATED_GALLERY.md.
 
 The generated master is retained locally in `docs/research/winnipeg-premium-emblem-original.png`. The published assets preserve transparency and use responsive WebP delivery:
 

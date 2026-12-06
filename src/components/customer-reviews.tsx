@@ -18,6 +18,5 @@ export function CustomerReviews() {
       <blockquote><p>{review.excerpt}</p></blockquote>
       <a className="review-source-link" href={review.sourceUrl} target="_blank" rel="noopener noreferrer">Read full review on Google</a>
     </figure>)}</div>
-    <p className="review-note">Selected excerpts from Google reviews.</p>
   </div></section>;
 }

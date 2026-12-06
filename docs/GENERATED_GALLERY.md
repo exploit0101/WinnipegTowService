@@ -1,45 +1,52 @@
-# Generated service gallery
+# Production gallery assets
 
-Created December 6, 2026 using the built-in imagegen tool at the user's request. Each scene is a marketing illustration with the complete business name “Winnipeg Car Towing Service” and the brand shield on every visible vehicle. The website labels generated imagery; no scene is described as a real job or proof of fleet ownership.
+Updated December 6, 2026 using the built-in imagegen tool at the owner's request. These are generated marketing scenes. The final design places the shield, full name Winnipeg Car Towing Service and 204-979-4444 on tow trucks only. Customer vehicles retain factory bodywork and manufacturer badges without towing-company graphics.
 
-The supplied EasyTowing generated photos were used only as visual references. Later scenes use the first approved Winnipeg scene as a consistency reference. The original image outputs are archived locally under docs/research/ and the final deliverables are published as the following optimized WebP files:
+The owner requested removal of image-generation captions from the public interface. Provenance and prompts are retained here for maintenance. The website uses neutral service-gallery labels and makes no claims that these scenes document actual jobs or fleet ownership.
 
-- `public/images/winnipeg-branded-flatbed-day.webp` — 1600 × 900 pixels.
-- `public/images/winnipeg-branded-flatbed-dusk.webp` — 1600 × 900 pixels.
-- `public/images/winnipeg-branded-wheel-lift.webp` — 1600 × 900 pixels.
-- `public/images/winnipeg-branded-winter.webp` — 1600 × 900 pixels.
-- `public/images/winnipeg-branded-loading.webp` — 1600 × 900 pixels.
-- `public/images/winnipeg-branded-roadside.webp` — 1600 × 900 pixels.
+## Final saved assets
 
-The static build creates smaller responsive variants. Images are displayed at their full landscape ratio so vehicle bodies and logos stay visible.
+- `public/images/winnipeg-luxury-flatbed-day.webp` — 1600 × 900 pixels.
+- `public/images/winnipeg-luxury-flatbed-dusk.webp` — 1600 × 900 pixels.
+- `public/images/winnipeg-luxury-transport.webp` — 1600 × 900 pixels.
+- `public/images/winnipeg-luxury-winter.webp` — 1600 × 900 pixels.
+- `public/images/winnipeg-luxury-loading.webp` — 1600 × 900 pixels.
+- `public/images/winnipeg-luxury-roadside.webp` — 1600 × 900 pixels.
 
-## Shared final prompt
+Original edited PNGs are archived locally under docs/research/. The build creates responsive WebP sizes for production. Superseded images are also retained locally.
 
-Use case: ads-marketing. Asset type: premium photorealistic towing service website gallery image, landscape 16:9. Input image 1 is only a photography-quality/style reference, NOT an edit target; create a different original scene. Input image 2 is the Winnipeg brand shield reference. Brand: "Winnipeg Car Towing Service". Professional commercial automotive photography in Winnipeg, Manitoba: physically plausible vehicles, sharp tires and wheels, realistic flatbed or towing geometry, premium deep teal paint, restrained copper striping, silver metal and amber safety lights. Every visible vehicle, INCLUDING any passenger car or SUV, must have a clearly visible professionally applied business logo on its near-side door: the shield symbol from image 2 plus the FULL exact words "Winnipeg Car Towing Service", spelled correctly, large, clean and legible, arranged over two or three lines. White lettering on teal, dark teal lettering on silver. Do not shorten or omit any part of the name. No EasyTowing name, no other towing brand, no telephone numbers, no slogans, no gibberish. No other vehicles in the background. No people. Keep complete trucks and cars comfortably inside the frame, wheels uncut, with a little breathing room around all edges. Frame the vehicles large, at eye level, broad near-side three-quarter angle so door logos are readable; avoid wide-angle distortion. Natural professional photographic detail, premium coherent colour grade, not cartoon, not an illustrated logo, not excessive HDR. This is fictional branded service imagery, not documentary evidence of an actual job.
+## Vehicle selection sources
+
+- [The Car Guide: 2025 Canadian best-selling models by brand](https://www.guideautoweb.com/en/galleries/81878/this-is-every-car-brand-s-best-selling-vehicle/) — informed the Audi Q5, BMW X3, Lexus NX/RX and Mercedes-Benz GLC selection.
+- [Mercedes-Benz Canada: 2025 sales results](https://media.mercedes-benz.ca/news/mercedes-benz-canada-reports-2025-sales-results) — identifies GLC and GLE as its leading model lines.
+
+## Shared final edit prompt
+
+Use case: precise-object-edit. Input image 1 is the EDIT TARGET. Revise this premium commercial towing photograph for Winnipeg Car Towing Service. Keep the same landscape 16:9 framing, eye-level viewpoint, scene lighting, colour grading, location/background, clean realistic photographic detail, generous vehicle margins and physically plausible equipment. CRITICAL BRANDING CHANGE: ONLY the TOW TRUCK may carry the towing company's branding. Its visible cab door must clearly show the existing teal/copper shield logo plus the exact complete business name "Winnipeg Car Towing Service" on two lines and the exact phone number "204-979-4444" on its own LARGE legible line underneath. Check every digit: 2 0 4 - 9 7 9 - 4 4 4 4. Name and number must look like professional physical vinyl vehicle lettering, not a caption or floating text. Use white text on teal truck paint, dark teal text on white truck paint. Remove ALL towing logos, words, numbers, coloured company stripes, wraps and decals from EVERY passenger car or SUV. Customer vehicles must have CLEAN STOCK FACTORY BODYWORK and their natural manufacturer badges only; absolutely no towing company name, phone number or shield on them. No promotional words elsewhere in the image, no watermark, no AI labels, no caption, no UI, no extra vehicles or people. Do not change the business name or phone digits. This remains a fictional marketing scene, not documentary evidence of an actual job.
 
 ## Scene prompts
 
-### winnipeg-branded-flatbed-day
+### winnipeg-luxury-flatbed-day
 
-Scene: a pristine dark teal medium-duty flatbed carrying a silver compact SUV secured with four realistic wheel straps, parked on level asphalt in a quiet Canadian commercial park, soft golden afternoon sunlight, low modern buildings and trees, clean dry pavement. The near-side truck cab and the SUV door must both display the full business-name logo. Cinematic but believable, polished daylight hero photograph.
+Replace the customer crossover on the bed with a clean silver LEXUS RX luxury SUV, recognizable realistic modern RX body and grille, fully STOCK and UNBRANDED by any towing business. Keep the dark teal truck. All four Lexus wheels are carried on the flatbed, safely secured with realistic wheel straps. Preserve warm daylight and composition.
 
-### winnipeg-branded-flatbed-dusk
+### winnipeg-luxury-flatbed-dusk
 
-Scene: a dark teal modern flatbed carrying a silver sedan, safely secured with realistic wheel straps, parked in a quiet commercial lot at blue hour after rain. Warm amber lightbar and clean reflections on slightly wet pavement, subtle distant building lights, deep blue sky. Make the full-name logo clearly readable on both the truck cab door and sedan side door. A premium atmospheric evening photograph, no heavy rain, no traffic, no people.
+Replace the customer sedan on the flatbed with a clean pearl white AUDI Q5 luxury SUV with realistic recognizable Q5 body, factory wheels and subtle Audi badges. Absolutely no towing livery on the Audi. Keep the deep teal flatbed, wet pavement, blue-hour sky and amber reflections. All Audi wheels fully on the deck with plausible wheel straps.
 
-### winnipeg-branded-wheel-lift
+### winnipeg-luxury-transport
 
-Scene: a pristine WHITE heavy-duty wheel-lift tow truck with deep teal lower-body accents and a thin copper stripe, positioned in profile facing right, towing a silver sedan with its front wheels securely lifted on a realistic wheel-lift cradle and rear wheels on level asphalt. Parked static in a quiet Canadian industrial park at warm early morning light. Both the truck door and passenger sedan door display the full business name and shield, dark teal letters on white or silver. No tow cable draped across the body, no floating wheels, all parts physically connected. Clean daylight commercial photograph.
+Keep the white truck cab with its teal lower accents and copper stripe, but replace its wheel-lift rear body with a credible long flatbed deck. Replace the sedan with a clean graphite grey MERCEDES-BENZ GLC luxury SUV sitting fully on the deck, all four wheels carried and secured with wheel straps. The Mercedes has only factory paint and badges, NO company decals or number. Recompose only as needed to keep the entire white flatbed truck and GLC inside the frame at this same daytime commercial location.
 
-### winnipeg-branded-winter
+### winnipeg-luxury-winter
 
-Scene: a premium dark teal flatbed carrying a silver AWD crossover on a level, plowed Winnipeg commercial parking lot in winter. Fresh snowbanks and bare trees in the background, clear pale winter sky, low golden sun, light clean snow around the edges of the pavement. Vehicle safely secured with plausible four-wheel tie-downs. Full business-name logos clearly readable on both near-side doors. The entire truck and crossover inside the frame. Calm professional winter transport imagery, no stuck wheels, no exaggerated snowstorm or distressed people.
+Replace the customer crossover on the bed with a clean metallic silver BMW X3 luxury SUV with recognizable real X3 proportions, grille and factory wheels. The BMW must have NO business logos, words, decals or stripes anywhere on its body. Keep the dark teal flatbed and snowy winter location, low sun and bare trees. All BMW wheels fully on the bed, realistically tied down. Add the exact business number under the truck's company name as specified.
 
-### winnipeg-branded-loading
+### winnipeg-luxury-loading
 
-Scene: a dark teal modern flatbed recovery truck on a quiet, level Canadian commercial lot in soft overcast daylight. The empty flatbed is tilted with its rear edge resting plausibly on the pavement, ready for loading. A silver compact crossover is parked next to the truck, clearly separate from the ramp and stationary. Both vehicles are fully visible with bold correctly spelled full-name door logos and matching copper/teal trim. Choose a clean near-side diagonal composition that shows the cab logo, usable loading deck and crossover logo. No people, no cable attached, no car floating or precariously balanced. A polished professional equipment photograph.
+Replace the customer crossover beside the ramp with a clean pearl white LEXUS NX luxury SUV with realistic NX bodywork, parked separately from the empty tilted loading deck. The Lexus has clean unbranded factory bodywork, with absolutely no towing shield, company words or phone number. Preserve the dark teal flatbed, grounded empty ramp, overcast light and background, and put the exact full company name and phone on the TRUCK CAB only.
 
-### winnipeg-branded-roadside
+### winnipeg-luxury-roadside
 
-Scene: a deep teal premium roadside-assistance SUV with subtle copper side accents parked alongside a silver sedan on a spacious, quiet Canadian commercial parking area, soft morning sun. The silver sedan's hood is open to suggest battery assistance, with no exposed dangerous wiring and no people. Both vehicles are stationary, seen from their near sides with their doors and bold full business-name shield logos clearly visible. No tow truck in this scene; focus on clean roadside service presentation. Keep the whole SUV and sedan in the frame, minimal architecture and trees in the background, no other cars.
+Replace the teal service SUV on the left with a real deep teal medium-duty FLATBED TOW TRUCK, with a long empty level deck and large readable company logo, full business name and exact phone 204-979-4444 on its cab door. Replace the silver sedan on the right with a clean silver MERCEDES-BENZ GLE luxury SUV with its hood open, parked beside the truck. The Mercedes has only its normal factory bodywork and badges, NO towing graphics, company name, stripes, shield or phone. Reframe only as needed to keep BOTH full vehicles inside the wide frame with margins. Preserve morning light and the same quiet commercial setting; no people, no other cars, no cables or exposed dangerous wiring.
 

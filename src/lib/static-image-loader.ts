@@ -2,9 +2,9 @@
 import type { ImageLoaderProps } from 'next/image';
 
 const nativeWidths: Record<string, number> = {
-  'winnipeg-branded-flatbed-day': 1600, 'winnipeg-branded-flatbed-dusk': 1600,
-  'winnipeg-branded-wheel-lift': 1600, 'winnipeg-branded-winter': 1600,
-  'winnipeg-branded-loading': 1600, 'winnipeg-branded-roadside': 1600,
+  'winnipeg-luxury-flatbed-day': 1600, 'winnipeg-luxury-flatbed-dusk': 1600,
+  'winnipeg-luxury-transport': 1600, 'winnipeg-luxury-winter': 1600,
+  'winnipeg-luxury-loading': 1600, 'winnipeg-luxury-roadside': 1600,
 };
 export default function staticImageLoader({ src, width }: ImageLoaderProps): string {
   const match = src.match(/\/images\/([a-z-]+)\.webp$/);

@@ -37,7 +37,7 @@ export default async function InformationPage({ params }: Props) {
       <div className="page-intro"><h1>{page.title}</h1>{slug !== 'contact' && <p>{page.description}</p>}</div>
       {slug === 'about' && <>
         <div className="about-page">
-          <figure><Image src={publicAssetPath(photos[0].src)} alt={photos[0].alt} width={photos[0].width} height={photos[0].height} sizes="(max-width: 760px) 90vw, 40vw" loading="eager" /><figcaption className="gallery-note">AI-generated service illustration.</figcaption></figure>
+          <figure><Image src={publicAssetPath(photos[0].src)} alt={photos[0].alt} width={photos[0].width} height={photos[0].height} sizes="(max-width: 760px) 90vw, 40vw" loading="eager" /></figure>
           <div className="document-content">
             <h2>Winnipeg Car Towing Service</h2>
             <p>We provide towing, vehicle recovery, battery boosts, lockout help, fuel delivery and tire changes. Local and long-distance hauling is also available by enquiry.</p>

@@ -45,7 +45,7 @@ The browser suite checks routes, all service pages, mobile/desktop layouts, phon
 
 - Business details: src/lib/site-config.ts
 - Services: src/lib/content.ts
-- Gallery and page images: src/lib/photos.ts and public/images/winnipeg-branded-*.webp (AI-generated service illustrations)
+- Gallery and page images: src/lib/photos.ts and public/images/winnipeg-luxury-*.webp
 - Gallery generation prompts and provenance: docs/GENERATED_GALLERY.md
 - Reviews: src/lib/reviews.ts (Google snapshot checked December 6, 2026)
 - Original vector logo: public/images/winnipeg-brand-mark.svg and winnipeg-logo.svg

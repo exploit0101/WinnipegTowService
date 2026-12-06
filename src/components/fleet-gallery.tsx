@@ -12,7 +12,6 @@ export type FleetImage = {
   label: string;
   width: number;
   height: number;
-  generated?: boolean;
 };
 
 export function FleetGallery({ images }: { images: readonly FleetImage[] }) {
@@ -54,7 +53,6 @@ export function FleetGallery({ images }: { images: readonly FleetImage[] }) {
         <div className="lightbox-toolbar"><h2 id={titleId}>{selected?.label || 'Vehicle gallery'}</h2><button className="lightbox-close" type="button" aria-label="Close gallery" onClick={() => dialog.current?.close()}><X size={22} aria-hidden="true" /></button></div>
         {selected && <figure className="lightbox-figure">
           <div className="lightbox-image"><Image key={selected.id} src={publicAssetPath(selected.src)} alt={selected.alt} width={selected.width} height={selected.height} sizes="(max-width: 1100px) 95vw, 1100px" /></div>
-          {selected.generated && <figcaption className="lightbox-caption">AI-generated service illustration.</figcaption>}
         </figure>}
         <div className="lightbox-controls"><button type="button" className="lightbox-previous" aria-label="Previous image" disabled={images.length < 2} onClick={() => move(-1)}><ChevronLeft size={22} aria-hidden="true" /><span>Previous</span></button><span className="lightbox-counter" aria-live="polite" aria-atomic="true">{selectedIndex === null ? '' : `${selectedIndex + 1} of ${images.length}`}</span><button type="button" className="lightbox-next" aria-label="Next image" disabled={images.length < 2} onClick={() => move(1)}><span>Next</span><ChevronRight size={22} aria-hidden="true" /></button></div>
       </div>
