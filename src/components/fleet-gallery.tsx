@@ -12,6 +12,7 @@ export type FleetImage = {
   label: string;
   width: number;
   height: number;
+  generated?: boolean;
 };
 
 export function FleetGallery({ images }: { images: readonly FleetImage[] }) {
@@ -34,7 +35,7 @@ export function FleetGallery({ images }: { images: readonly FleetImage[] }) {
   return <>
     <div className="fleet-grid">
       {images.map((image, index) => <button className="fleet-tile" key={image.id} type="button" aria-label={`View ${image.label.toLowerCase()} in gallery`} aria-haspopup="dialog" onClick={event => open(index, event.currentTarget)}>
-        <Image src={publicAssetPath(image.src)} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 760px) calc(50vw - 24px), (max-width: 980px) 30vw, 20vw" />
+        <Image src={publicAssetPath(image.src)} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1280px) 46vw, 590px" />
         <span className="fleet-label"><span>{image.label}</span><Expand size={17} aria-hidden="true" /></span>
       </button>)}
     </div>
@@ -53,6 +54,7 @@ export function FleetGallery({ images }: { images: readonly FleetImage[] }) {
         <div className="lightbox-toolbar"><h2 id={titleId}>{selected?.label || 'Vehicle gallery'}</h2><button className="lightbox-close" type="button" aria-label="Close gallery" onClick={() => dialog.current?.close()}><X size={22} aria-hidden="true" /></button></div>
         {selected && <figure className="lightbox-figure">
           <div className="lightbox-image"><Image key={selected.id} src={publicAssetPath(selected.src)} alt={selected.alt} width={selected.width} height={selected.height} sizes="(max-width: 1100px) 95vw, 1100px" /></div>
+          {selected.generated && <figcaption className="lightbox-caption">AI-generated service illustration.</figcaption>}
         </figure>}
         <div className="lightbox-controls"><button type="button" className="lightbox-previous" aria-label="Previous image" disabled={images.length < 2} onClick={() => move(-1)}><ChevronLeft size={22} aria-hidden="true" /><span>Previous</span></button><span className="lightbox-counter" aria-live="polite" aria-atomic="true">{selectedIndex === null ? '' : `${selectedIndex + 1} of ${images.length}`}</span><button type="button" className="lightbox-next" aria-label="Next image" disabled={images.length < 2} onClick={() => move(1)}><span>Next</span><ChevronRight size={22} aria-hidden="true" /></button></div>
       </div>

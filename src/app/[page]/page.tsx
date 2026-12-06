@@ -6,6 +6,7 @@ import { ContactSection } from '@/components/contact-section';
 import { siteConfig as site } from '@/lib/site-config';
 import { pageMetadata } from '@/lib/seo';
 import { publicAssetPath } from '@/lib/asset-path';
+import { photos } from '@/lib/photos';
 
 const pages = {
   about: { title: 'About us.', description: 'Towing and roadside assistance in Winnipeg and the surrounding areas.', name: 'About' },
@@ -36,7 +37,7 @@ export default async function InformationPage({ params }: Props) {
       <div className="page-intro"><h1>{page.title}</h1>{slug !== 'contact' && <p>{page.description}</p>}</div>
       {slug === 'about' && <>
         <div className="about-page">
-          <Image src={publicAssetPath('/images/winnipeg-tow-truck.webp')} alt="Winnipeg Car Towing Service flatbed carrying an SUV" width={600} height={800} sizes="(max-width: 760px) 90vw, 40vw" loading="eager" />
+          <figure><Image src={publicAssetPath(photos[0].src)} alt={photos[0].alt} width={photos[0].width} height={photos[0].height} sizes="(max-width: 760px) 90vw, 40vw" loading="eager" /><figcaption className="gallery-note">AI-generated service illustration.</figcaption></figure>
           <div className="document-content">
             <h2>Winnipeg Car Towing Service</h2>
             <p>We provide towing, vehicle recovery, battery boosts, lockout help, fuel delivery and tire changes. Local and long-distance hauling is also available by enquiry.</p>

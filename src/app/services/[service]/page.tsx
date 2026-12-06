@@ -10,6 +10,7 @@ import { ServiceGrid } from '@/components/service-grid';
 import { pageMetadata, JsonLd } from '@/lib/seo';
 import { isProductionSite, siteUrl } from '@/lib/deployment';
 import { publicAssetPath } from '@/lib/asset-path';
+import { photoForService } from '@/lib/photos';
 
 export function generateStaticParams() { return services.map(service => ({ service: service.id })); }
 export const dynamicParams = false;
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function ServicePage({ params }: Props) {
   const service = findService((await params).service);
+  const photo = photoForService(service.id);
   return <>
     <section className="service-hero"><div className="container">
       <Breadcrumbs current={service.name} />
@@ -29,10 +31,11 @@ export default async function ServicePage({ params }: Props) {
         <p>{service.intro}</p>
         <div className="hero-actions"><PrimaryAction label={`Call ${site.displayPhone}`} /></div>
         <p className="service-hours">{site.serviceHours} daily</p>
-      </div><div className="service-hero-art">
-        <Image src={publicAssetPath(service.id === 'vehicle-recovery' ? '/images/winnipeg-winter-recovery.webp' : service.id.includes('hauling') ? '/images/winnipeg-vehicle-transport.webp' : '/images/winnipeg-flatbed.webp')} alt={service.id === 'vehicle-recovery' ? 'White vehicle stopped in snow' : service.id.includes('hauling') ? 'Pickup secured for vehicle transport' : 'Flatbed tow truck on a snowy residential street'} width={600} height={800} sizes="(max-width: 760px) 90vw, 40vw" loading="eager" />
+      </div><figure className="service-hero-art">
+        <Image src={publicAssetPath(photo.src)} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 760px) 90vw, 40vw" loading="eager" />
         <span className="service-art-badge"><ServiceIcon icon={service.icon} size={38} /></span>
-      </div></div>
+        <figcaption className="image-disclosure">AI-generated illustration</figcaption>
+      </figure></div>
     </div></section>
     <div className="container service-body">
       <div className="service-body-grid"><section>

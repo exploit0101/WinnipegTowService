@@ -111,11 +111,11 @@ try {
   passed('Mobile menu, Escape focus restoration and service anchor work');
   await page.locator('.fleet-tile').first().click();
   await expect(page.locator('dialog')).toBeVisible();
-  await expect(page.locator('.lightbox-counter')).toHaveText('1 of 5');
+  await expect(page.locator('.lightbox-counter')).toHaveText('1 of 6');
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('.lightbox-counter')).toHaveText('2 of 5');
+  await expect(page.locator('.lightbox-counter')).toHaveText('2 of 6');
   await page.keyboard.press('ArrowLeft');
-  await expect(page.locator('.lightbox-counter')).toHaveText('1 of 5');
+  await expect(page.locator('.lightbox-counter')).toHaveText('1 of 6');
   await page.keyboard.press('Escape');
   await expect(page.locator('dialog')).not.toBeVisible();
   await expect(page.locator('.fleet-tile').first()).toBeFocused();

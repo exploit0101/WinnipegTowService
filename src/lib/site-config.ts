@@ -1,6 +1,6 @@
 export const siteConfig = {
   brandName: 'Winnipeg Car Towing Service',
-  shortName: 'Winnipeg Car Towing',
+  shortName: 'Winnipeg Car Towing Service',
   supportPhone: '+12049794444',
   displayPhone: '204-979-4444',
   phoneHref: 'tel:+12049794444',

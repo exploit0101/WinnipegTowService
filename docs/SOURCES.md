@@ -17,9 +17,9 @@ Retrieved December 6, 2026.
 
 Original copy has been written for this implementation. The Google rating and review count were verified from the exact business profile below. The arrival estimate was explicitly confirmed by the owner. No insurance affiliation, fleet ownership certification or legal operating model is inferred.
 
-## Photos
+## Original photos (retired from the live website)
 
-All five images were published on the business website. They are used for the requested adaptation. Verify the business's reuse rights before public release. Original downloaded files are retained under `docs/research/`; optimized delivery files are under `public/images/`. Changes are limited to orientation normalization, metadata removal and WebP encoding.
+All five original images were published on the business website and used in the initial requested adaptation. The owner subsequently requested a replacement branded generated gallery. The originals remain archived locally under `docs/research/`; they are no longer used on the live pages. Their original processing was limited to orientation normalization, metadata removal and WebP encoding.
 
 | Web asset | Published source |
 | --- | --- |
@@ -62,4 +62,8 @@ The owner explicitly confirmed 24/7 service and a 25-minute arrival estimate in 
 
 The profile's separate logo-image URL returned 404. The owner subsequently requested a new original logo. The teal/orange shield and flatbed-truck mark was drawn as native SVG for this website. It is not represented as Google's profile logo. Public assets: winnipeg-brand-mark.svg and winnipeg-logo.svg; the application favicon uses the same mark. The full wordmark has a transparent background and scales without loss of detail.
 
-The owner then requested a more premium faded background emblem using EasyTowing's illustrated logo as a visual reference. An original teal/copper/silver truck-and-road emblem was generated with the built-in imagegen tool, preserving transparency and published in responsive WebP sizes. It is decorative brand artwork, not an actual fleet photograph, and is kept outside the real business photo gallery. The prompt and asset details are recorded in BRAND_ART.md.
+The owner then requested a more premium faded background emblem using EasyTowing's illustrated logo as a visual reference. An original teal/copper/silver truck-and-road emblem was generated with the built-in imagegen tool, preserving transparency and published in responsive WebP sizes. It is decorative brand artwork, not an actual fleet photograph, and is kept outside the service gallery. The prompt and asset details are recorded in BRAND_ART.md.
+
+## Branded generated gallery — December 6, 2026
+
+At the owner's request, the gallery and About/service-page photographs were replaced with six original images generated using the built-in imagegen tool. EasyTowing's generated images were used as a photographic style reference, and Winnipeg's own shield was supplied for brand consistency. All visible vehicles carry the complete name **Winnipeg Car Towing Service** and its logo. These are illustrative marketing scenes, not evidence of actual fleet ownership, jobs, or locations. The gallery, lightbox and page images identify their generated status. Prompts and output details are recorded in GENERATED_GALLERY.md.

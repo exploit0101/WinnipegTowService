@@ -42,8 +42,9 @@ export default function Home() {
       </section>
       <section className="gallery-section" id="gallery">
         <div className="container">
-          <div className="section-heading"><h2>On the road<span className="heading-dot">.</span></h2><p>Winnipeg Car Towing Service</p></div>
+          <div className="section-heading"><h2>Service gallery<span className="heading-dot">.</span></h2><p>{site.brandName}</p></div>
           <FleetGallery images={photos} />
+          <p className="gallery-note">AI-generated service illustrations.</p>
         </div>
       </section>
       <CustomerReviews />
