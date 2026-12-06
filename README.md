@@ -1,0 +1,52 @@
+# Winnipeg Car Towing Service
+
+A compact towing website adapted from the user’s EasyTowing baseline. The homepage contains a short hero, services, gallery and direct phone contact. It retains the moving service strip, light/dark themes, mobile navigation and accessible gallery. The original EasyTowing project is unchanged.
+
+## Run locally
+
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open http://127.0.0.1:3001. Start-Preview.cmd runs the same command.
+
+For an optimized local preview:
+
+```powershell
+npm.cmd run build
+npm.cmd run start
+```
+
+## Production build
+
+Set the final HTTPS domain in the hosting environment or copy .env.example to .env.local and fill in CANONICAL_DOMAIN. Then run:
+
+```powershell
+npm.cmd run build:production
+npm.cmd run start:production
+```
+
+The production build enables indexing, canonical URLs, social metadata, sitemap.xml and Organization/Service structured data. It fails with a clear error if the final domain is missing. The production start script preserves that mode; PORT can override 3001. Both local start commands bind to 127.0.0.1. The hosting setup can use its normal public-facing server or reverse proxy when deployment is requested.
+
+Local/development previews remain noindex. The GitHub Pages workflow builds the public site with the origin and repository path supplied by GitHub Pages. See GITHUB_DEPLOYMENT.md.
+
+## Verify
+
+```powershell
+npm.cmd run typecheck
+# With a local server running:
+npm.cmd test
+```
+
+The browser suite checks routes, all service pages, mobile/desktop layouts, phone destinations, navigation, gallery controls, themes and deployment metadata. TEST_ORIGIN selects the local server. EXPECT_PRODUCTION=1 and CANONICAL_DOMAIN verify a production-mode build. Checks do not place calls or send enquiries. Screenshots and results are in .qa/.
+
+## Content
+
+- Business details: src/lib/site-config.ts
+- Services: src/lib/content.ts
+- Photos: src/lib/photos.ts and public/images/
+- Source references: docs/SOURCES.md
+- Deployment: GITHUB_DEPLOYMENT.md
+
+The contact method is 204-979-4444. There is no enquiry form or call-notes tool. The legacy /request-help route redirects to /contact. No EasyTowing contact destinations, reviews, claims, tracking or credentials are reused.

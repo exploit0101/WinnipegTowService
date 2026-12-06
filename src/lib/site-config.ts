@@ -1,0 +1,15 @@
+export const siteConfig = {
+  brandName: 'Winnipeg Car Towing Service',
+  shortName: 'Winnipeg Car Towing',
+  supportPhone: '+12049794444',
+  displayPhone: '204-979-4444',
+  phoneHref: 'tel:+12049794444',
+  serviceHours: '6:30 AM – 9:30 PM',
+  serviceDays: 'Every day',
+  timezone: 'America/Winnipeg',
+  city: 'Winnipeg, Manitoba',
+  address: '111 Wayfield Drive, Winnipeg, Manitoba',
+  sourceUrl: 'https://winnipegcartowingservice.weebly.com/',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Winnipeg+Car+Towing+Service+111+Wayfield+Drive+Winnipeg',
+  listingUrl: 'https://share.google/ifk5SvL2itxZdjUUJ',
+} as const;

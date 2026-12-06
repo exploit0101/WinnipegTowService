@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+.pages-build-*/
+pages-out/
+.env*
+!.env.example
+*.tsbuildinfo
+coverage/
+.qa/
+/AGENTS.md
+/docs/research/
+/docs/QA.md
+/docs/PRELAUNCH.md
+# Preserve supplied originals locally; publish the edited web assets only.
+/Images/
+/Changings/
