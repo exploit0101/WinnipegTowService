@@ -29,7 +29,7 @@ npm.cmd run start:production
 
 The production build enables indexing, canonical URLs, social metadata, sitemap.xml and Organization/Service structured data. It fails with a clear error if the final domain is missing. The production start script preserves that mode; PORT can override 3001. Both local start commands bind to 127.0.0.1. The hosting setup can use its normal public-facing server or reverse proxy when deployment is requested.
 
-Local/development previews remain noindex. The GitHub Pages workflow builds the public site with the origin and repository path supplied by GitHub Pages. See GITHUB_DEPLOYMENT.md.
+Local/development previews remain noindex. The public site uses https://winnipegcartowing.com/ at the domain root. The GitHub Pages workflow receives its HTTPS origin and empty base path from Pages settings; public/CNAME and the build checks prevent publishing the old repository prefix. See GITHUB_DEPLOYMENT.md.
 
 ## Verify
 

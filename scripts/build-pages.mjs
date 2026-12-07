@@ -13,6 +13,17 @@ const basePath = process.env.GITHUB_PAGES_BASE_PATH || '';
 if (!/^(?:\/[A-Za-z0-9._-]+)*$/.test(basePath) || basePath.split('/').some(part => part === '.' || part === '..')) throw new Error('Invalid Pages base path.');
 if (!process.env.CANONICAL_DOMAIN) throw new Error('CANONICAL_DOMAIN is required for the Pages production build.');
 
+// A custom Pages domain serves this site at /, not under the repository name.
+const cnamePath = join(root, 'public', 'CNAME');
+if (existsSync(cnamePath)) {
+  const hostname = readFileSync(cnamePath, 'utf8').trim();
+  const canonical = new URL(process.env.CANONICAL_DOMAIN);
+  if (!/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}$/.test(hostname)) throw new Error('public/CNAME must contain one valid hostname.');
+  if (basePath || canonical.origin !== `https://${hostname}` || canonical.pathname !== '/' || canonical.search || canonical.hash) {
+    throw new Error(`The custom domain ${hostname} requires an empty GITHUB_PAGES_BASE_PATH and CANONICAL_DOMAIN=https://${hostname}. Rebuild after changing GitHub Pages domain settings.`);
+  }
+}
+
 const staging = mkdtempSync(join(root, '.pages-build-'));
 const output = join(root, 'pages-out');
 function clearGenerated(directory) {

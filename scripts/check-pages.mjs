@@ -6,6 +6,13 @@ const output = resolve('pages-out');
 const basePath = process.env.GITHUB_PAGES_BASE_PATH || '';
 const origin = process.env.CANONICAL_DOMAIN?.replace(/\/$/, '');
 assert.ok(origin, 'A production origin is required');
+const cnamePath = resolve('public/CNAME');
+if (existsSync(cnamePath)) {
+  const hostname = readFileSync(cnamePath, 'utf8').trim();
+  assert.equal(basePath, '', 'The custom domain serves routes and assets from the root');
+  assert.equal(origin, `https://${hostname}`, 'Canonical URLs match the custom domain');
+  assert.equal(readFileSync(join(output, 'CNAME'), 'utf8').trim(), hostname, 'The artifact preserves the custom domain');
+}
 const sitemap = readFileSync(join(output, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 assert.equal(urls.length, 18, 'All eighteen indexable pages are present');
