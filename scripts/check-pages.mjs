@@ -25,6 +25,8 @@ for (const url of urls) {
   assert.ok(html.includes(`rel="canonical" href="${url}"`), `Matching canonical: ${url}`);
   assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(html), `Indexable: ${url}`);
   assert.ok(html.includes('application/ld+json'), `Structured data: ${url}`);
+  assert.equal((html.match(/id="google-tag-init"/g) || []).length, 1, `One tag initialization: ${url}`);
+  assert.ok(html.includes('https://www.googletagmanager.com/gtag/js?id=G-SPNPCXR2X2'), `The supplied Analytics tag is present: ${url}`);
   assert.ok(!/easytowing|431-451-5110|xkjjownd|formspree/i.test(html), `No inherited business identity: ${url}`);
   for (const match of html.matchAll(/href="(tel:[^"]+)"/g)) assert.equal(match[1], 'tel:+12049794444');
   for (const match of html.matchAll(/(?:href|src)="(\/[^"<>]*)"/g)) {

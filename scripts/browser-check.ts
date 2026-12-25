@@ -1,8 +1,14 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { chromium, expect, type Page } from '@playwright/test';
+import { chromium, expect, type BrowserContext, type Page } from '@playwright/test';
 import { services } from '../src/lib/content';
 import { siteConfig as site } from '../src/lib/site-config';
+import { analyticsConsentKey } from '../src/lib/analytics';
+
+// Exercise the website integration without sending automated visits to Analytics.
+async function mockAnalytics(context: BrowserContext) {
+  await context.route('https://www.googletagmanager.com/**', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* Google tag is isolated during automated QA. */' }));
+}
 
 async function main() {
 const origin = (process.env.TEST_ORIGIN || 'http://127.0.0.1:3001').replace(/\/$/, '');
@@ -38,10 +44,53 @@ async function checkLayout(page: Page, name: string) {
 }
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  await mockAnalytics(context);
   const page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   const response = await page.goto(origin, { waitUntil: 'networkidle' });
   assert.equal(response?.status(), 200);
+  if (production) {
+    await expect(page.locator('#google-tag-init')).toHaveCount(1);
+    await expect(page.locator('script#google-tag')).toHaveAttribute('src', 'https://www.googletagmanager.com/gtag/js?id=G-SPNPCXR2X2');
+    const commands = await page.evaluate(() => (window.dataLayer || []).map(command => Array.from(command as ArrayLike<unknown>)));
+    assert.equal(commands[0][0], 'consent', 'Consent defaults execute before tag configuration');
+    assert.deepEqual(commands[0][2], { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    assert.equal(commands.filter(command => command[0] === 'config' && command[1] === 'G-SPNPCXR2X2').length, 1, 'The supplied Analytics ID is configured once');
+    await expect(page.getByRole('region', { name: 'Analytics cookies' })).toBeVisible();
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: width < 600 ? 844 : 1000 });
+      for (const theme of ['light', 'dark']) {
+        await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
+        const panel = await page.getByRole('region', { name: 'Analytics cookies' }).boundingBox();
+        assert.ok(panel && panel.x >= 0 && panel.x + panel.width <= width && panel.y >= 0 && panel.y + panel.height <= (width < 600 ? 844 : 1000), 'Cookie controls fit the viewport');
+        await checkLayout(page, `Cookie choice ${width}px ${theme}`);
+        if ((width === 390 || width === 1440) && theme === 'light') await page.screenshot({ path: `.qa/analytics-choice-${width}.png` });
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.evaluate(() => document.documentElement.dataset.theme = 'light');
+    await page.getByRole('button', { name: 'Decline', exact: true }).click();
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(page.getByRole('region', { name: 'Analytics cookies' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
+    await page.getByRole('button', { name: 'Allow analytics', exact: true }).click();
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), analyticsConsentKey), 'granted');
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(page.getByRole('region', { name: 'Analytics cookies' })).toHaveCount(0);
+    const savedConsent = await page.evaluate(() => (window.dataLayer || []).map(command => Array.from(command as ArrayLike<unknown>))[0][2]);
+    assert.equal((savedConsent as { analytics_storage: string }).analytics_storage, 'granted', 'An allowed choice survives reload');
+    await page.evaluate(() => { document.cookie = '_ga=qa-cookie; Path=/'; });
+    await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
+    await page.getByRole('button', { name: 'Decline', exact: true }).click();
+    const consent = await page.evaluate(() => (window.dataLayer || []).map(command => Array.from(command as ArrayLike<unknown>)).filter(command => command[0] === 'consent').at(-1)?.[2]);
+    assert.equal((consent as { analytics_storage: string }).analytics_storage, 'denied');
+    assert.ok(!(await page.context().cookies()).some(cookie => cookie.name === '_ga'), 'Declining removes existing Analytics cookies');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    passed('Correct Google Analytics tag, denied defaults, saved cookie choices and revocation work without sending QA traffic');
+  } else {
+    await expect(page.locator('#google-tag-init')).toHaveCount(0);
+    await expect(page.locator('script#google-tag')).toHaveCount(0);
+  }
   await expect(page.locator('.service-grid .service-card')).toHaveCount(10);
   await expect(page.locator('.hero h1')).toHaveText(site.brandName);
   await expect(page.locator('main > section')).toHaveCount(5);
@@ -164,6 +213,7 @@ try {
   assert.equal(errors.length, 0, `No browser errors: ${errors.join('; ')}`);
   passed('Information pages, 404, robots and deployment metadata pass; no browser errors');
   const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  await mockAnalytics(noJs);
   const noJsPage = await noJs.newPage();
   await noJsPage.goto(origin + '/request-help');
   await expect.poll(() => new URL(noJsPage.url()).pathname.replace(/\/$/, '')).toBe(`${appBasePath}/contact`);

@@ -48,6 +48,7 @@ The browser suite checks routes, all service pages, mobile/desktop layouts, phon
 - Gallery and page images: src/lib/photos.ts and public/images/winnipeg-luxury-*.webp
 - Gallery generation prompts and provenance: docs/GENERATED_GALLERY.md
 - Reviews: src/lib/reviews.ts (Google snapshot checked December 6, 2026)
+- Google Analytics: src/lib/analytics.ts, using the owner-supplied G-SPNPCXR2X2 ID in production. Analytics cookie choices are available in the footer; advertising consent remains denied. Local development does not load the tag. Browser QA stubs the external tag to avoid sending test traffic.
 - Original vector logo: public/images/winnipeg-brand-mark.svg and winnipeg-logo.svg
 - Illustrated homepage emblem: public/images/winnipeg-premium-emblem-*w.webp; prompt and provenance in docs/BRAND_ART.md
 - Source references: docs/SOURCES.md

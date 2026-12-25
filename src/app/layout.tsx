@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Script from 'next/script';
 import { Phone } from 'lucide-react';
 import './globals.css';
 import '@/components/service-ticker.css';
@@ -9,6 +10,8 @@ import { themeInitializationScript } from '@/lib/theme';
 import { siteConfig as site } from '@/lib/site-config';
 import { isProductionSite, siteOrigin, siteUrl } from '@/lib/deployment';
 import { JsonLd } from '@/lib/seo';
+import { googleAnalyticsId, googleAnalyticsInitialization } from '@/lib/analytics';
+import { AnalyticsPreferences } from '@/components/analytics-preferences';
 
 export const metadata: Metadata = {
   title: { default: `${site.brandName} | Towing & Roadside Help`, template: `%s | ${site.brandName}` },
@@ -20,7 +23,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-CA" data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} /></head>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
+        {isProductionSite && <script id="google-tag-init" dangerouslySetInnerHTML={{ __html: googleAnalyticsInitialization }} />}
+      </head>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <Header />
@@ -34,7 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
             <div className="footer-bottom">
               <span>© {new Date().getFullYear()} {site.brandName}</span>
-              <nav aria-label="Legal information"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/accessibility">Accessibility</Link></nav>
+              <nav aria-label="Legal information"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/accessibility">Accessibility</Link>{isProductionSite && <AnalyticsPreferences />}</nav>
             </div>
           </div>
         </footer>
@@ -44,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           url: siteUrl('/'), telephone: site.supportPhone, areaServed: 'Winnipeg, Manitoba',
           logo: siteUrl('/images/winnipeg-logo.svg'), sameAs: [site.listingUrl],
         }} />}
+        {isProductionSite && <Script id="google-tag" src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`} strategy="afterInteractive" />}
       </body>
     </html>
   );

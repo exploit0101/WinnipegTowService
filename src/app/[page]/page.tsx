@@ -58,7 +58,9 @@ export default async function InformationPage({ params }: Props) {
       </div>}
       {slug === 'privacy' && <div className="document-content">
         <h2>Telephone enquiries</h2><p>Telephone links open your calling app. This website does not record calls. Share only the details needed for your enquiry; ask the call handler how that information will be used.</p>
-        <h2>Website information</h2><p>Your appearance preference is saved in your browser. The site does not use analytics or advertising cookies, request device location or collect online service requests. The hosting provider may process connection information to deliver and protect the website.</p>
+        <h2>Website information</h2><p>Your appearance preference and analytics cookie choice are saved in your browser. The site does not request device location or collect online service requests. The hosting provider may process connection information to deliver and protect the website.</p>
+        <h2>Analytics and cookies</h2><p>We use Google Analytics to understand website visits and improve the site. Analytics cookies are allowed only after you choose Allow analytics. When cookies are declined, Google may receive limited measurements without cookies, including page and connection information. Advertising personalization and Google Signals are disabled in this website’s tag.</p>
+        <p>You can change your choice at any time using Cookie settings in the footer. Choosing Decline also removes accessible Google Analytics cookies from this domain. Learn more about <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.</p>
         <p>Google Maps opens as an external service with its own privacy practices.</p>
         <h2>WhatsApp</h2><p>The WhatsApp link opens a chat with our business number and an editable message. You choose whether to send it. WhatsApp’s privacy practices apply; no chat widget loads on this website.</p>
         <h2>Privacy questions</h2><p>Call <Phone /> about access, correction or deletion of information shared with the business.</p>

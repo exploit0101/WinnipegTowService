@@ -1,5 +1,9 @@
 # Business information and assets
 
+## Google Analytics — December 25, 2026
+
+The owner supplied measurement ID **G-SPNPCXR2X2** and requested Google tag installation. The production root layout initializes it on all pages and loads gtag.js once after hydration. Analytics storage defaults to denied until the visitor allows analytics cookies; the footer exposes cookie settings and declining removes accessible _ga cookies. Advanced consent mode can send limited measurements without cookies while storage is denied. Advertising storage, advertising user data, personalization and Google Signals are disabled. The privacy page reflects this behavior. This is a GA4 measurement ID; Google Ads account linking and conversion configuration require account-level setup and are not inferred from the ID. QA stubs Google's loader rather than sending automated measurements.
+
 Retrieved December 6, 2026.
 
 ## Identity and service information
